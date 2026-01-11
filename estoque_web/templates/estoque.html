@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<h2 class="titulo-overlay">Produtos em estoque</h2>
+
+<div class="gondola">
+    {% for p in produtos %}
+        <a href="{{ url_for('produto', codigo=p.codigo) }}" class="card-produto">
+            <div class="produto">
+                <h3>{{ p.nome }}</h3>
+                <p>Código: {{ p.codigo }}</p>
+                <p>Categoria: {{ p.categoria }}</p>
+                <p>Qtd: {{ p.total }}</p>
+
+                <p class="preco">R$ {{ "%.2f"|format(p.preco) }}</p>
+
+                {% if p.tem_vencido %}
+                    <p class="alerta">Produto com lote vencido</p>
+                {% elif p.tem_alerta %}
+                    <p class="alerta">Produto com lote próximo do vencimento</p>
+                {% endif %}
+
+            </div>
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

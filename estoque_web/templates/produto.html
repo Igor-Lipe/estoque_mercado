@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<h2 class="titulo-overlay">
+    {{ produto["nome"] }} — Lotes
+</h2>
+
+<form method="POST" action="{{ url_for('venda', codigo=produto.codigo) }}">
+
+    <div class="painel-lotes">
+
+        <div class="linha-lote cabecalho">
+            <div>Lote</div>
+            <div>Validade</div>
+            <div>Quantidade</div>
+            <div>Status</div>
+            <div>Venda</div>
+        </div>
+
+        {% for lote in produto["lotes"] %}
+        <div class="linha-lote {% if lote["vence_em"] < 10 %}alerta{% endif %}">
+
+            <div>{{ lote["lote"] }}</div>
+
+            <div>{{ lote["validade"] }}</div>
+
+            <div>{{ lote["quantidade"] }}</div>
+
+            <div>
+                {% if lote["vence_em"] < 0 %}
+                    Vencido
+                {% elif lote["vence_em"] < 10 %}
+                    Vence em {{ lote["vence_em"] }} dias
+                {% else %}
+                    OK
+                {% endif %}
+            </div>
+
+            <div>
+                <input
+                    type="number"
+                    name="quantidade_{{ lote["lote"] }}"
+                    min="0"
+                    max="{{ lote["quantidade"] }}"
+                    placeholder="0"
+                    class="input-venda"
+                >
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="acoes-produto">
+
+        <a href="{{ url_for('novo_lote', codigo=produto.codigo) }}" class="botao">
+            + Cadastrar novo lote
+        </a>
+
+        <button type="submit" class="botao botao-saida">
+            − Vender
+        </button>
+
+    </div>
+
+</form>
+{% endblock %}

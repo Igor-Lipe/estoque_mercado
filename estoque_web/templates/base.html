@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Estoque</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="topo">
+        <h1>Controle de Estoque</h1>
+
+        <div class="valor-topo">
+        <span>Valor do estoque atual</span>
+        <strong>R$ {{ "%.2f"|format(total_estoque) }}</strong>
+    </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="/">Início</a>
+            <a href="/cadastrar">Cadastrar produto</a>
+            <a href="/estoque">Estoque</a>
+        </aside>
+
+        <main class="conteudo">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="mensagens-flash">
+                        {% for categoria, mensagem in messages %}
+                            <div class="flash {{ categoria }}">{{ mensagem }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block conteudo %}{% endblock %}
+        </main>
+    </div>
+
+</body>
+</html>

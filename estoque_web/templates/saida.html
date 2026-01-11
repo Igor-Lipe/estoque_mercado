@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<h2 class="titulo-overlay">
+    Saída de estoque — {{ produto.nome }}
+</h2>
+
+<div class="form-cadastro centralizado">
+
+    <form method="POST">
+
+        <label>Lote</label>
+        <select name="lote" required>
+            {% for lote in produto.lotes %}
+                <option value="{{ lote.lote }}">
+                    {{ lote.lote }} — {{ lote.quantidade }} un.
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Quantidade</label>
+        <input type="number" name="quantidade" min="1" required>
+
+        <button type="submit">
+            Registrar saída
+        </button>
+
+    </form>
+</div>
+{% endblock %}

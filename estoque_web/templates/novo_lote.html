@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="pagina-centro">
+    <div class="card-form">
+
+        <h2 class="titulo-overlay">
+            Novo lote — {{ produto.nome }}
+        </h2>
+
+        <label>Código</label>
+        <input type="text" value="{{ produto.codigo }}" disabled>
+
+        <label>Produto</label>
+        <input type="text" value="{{ produto.nome }}" disabled>
+
+        <form method="POST">
+
+            <label>Lote</label>
+            <input type="text" name="lote" required>
+
+            <label>Validade</label>
+            <input type="date" name="validade" required>
+
+            <label>Quantidade</label>
+            <input type="number" name="quantidade" min="1" required>
+
+            <button type="submit">
+                Cadastrar lote
+            </button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}
